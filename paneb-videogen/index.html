@@ -7,7 +7,7 @@
     <title>paneb-videogen — short videos from prompts and images</title>
     <meta
       name="description"
-      content="Android app plus Node/TypeScript API to generate short videos from prompts and images, with swappable providers: free mock, Kling cloud and local ComfyUI + LTX."
+      content="Android app plus Node/TypeScript API to generate short videos from prompts and images, with swappable providers: free mock, Kling cloud, local ComfyUI (LTX and Wan) and any REST aggregator such as fal or Replicate."
     />
     <link rel="canonical" href="https://thepaneb.github.io/paneb-videogen/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -23,7 +23,7 @@
     <meta property="og:title" content="paneb-videogen — short videos from prompts and images" />
     <meta
       property="og:description"
-      content="Android (Kotlin/Compose) app plus Node/TypeScript API for short AI videos — mock, Kling cloud and ComfyUI + LTX providers, queue, SQLite and signed links."
+      content="Android (Kotlin/Compose) app plus Node/TypeScript API for short AI videos — mock, Kling, ComfyUI (LTX/Wan) and any REST aggregator, with SSE events, admin panel, queue and signed links."
     />
     <meta property="og:url" content="https://thepaneb.github.io/paneb-videogen/" />
     <meta property="og:image" content="https://thepaneb.github.io/assets/og/paneb-videogen.png" />
@@ -35,7 +35,7 @@
     <meta name="twitter:title" content="paneb-videogen — short videos from prompts and images" />
     <meta
       name="twitter:description"
-      content="Android (Kotlin/Compose) app plus Node/TypeScript API for short AI videos — mock, Kling cloud and ComfyUI + LTX providers, queue, SQLite and signed links."
+      content="Android (Kotlin/Compose) app plus Node/TypeScript API for short AI videos — mock, Kling, ComfyUI (LTX/Wan) and any REST aggregator, with SSE events, admin panel, queue and signed links."
     />
     <meta name="twitter:image" content="https://thepaneb.github.io/assets/og/paneb-videogen.png" />
     <meta name="twitter:image:alt" content="paneb-videogen — short videos from prompts and images" />
@@ -111,9 +111,10 @@
           <p class="lead">
             An Android (<strong>Kotlin/Compose</strong>) app plus a <strong>Node/TypeScript</strong>
             API that turns prompts and images into short videos. Providers are
-            swappable: a <strong>free mock</strong> for development, <strong>Kling</strong> in the
-            cloud, or <strong>ComfyUI + LTX</strong> on your own GPU. The provider key never
-            leaves your API — the app talks to it with a per-user key and signed video links.
+            swappable: a <strong>free mock</strong>, <strong>Kling</strong> in the cloud,
+            <strong>ComfyUI (LTX or Wan)</strong> on your own GPU, or <strong>any REST aggregator</strong>
+            like fal and Replicate via environment config. Provider keys never leave the API — the
+            app uses a per-user key and signed video links, with SSE events and an admin panel.
           </p>
           <ul class="chips" aria-label="Project facts">
             <li class="chip">Kotlin</li>
@@ -150,9 +151,10 @@
             <li class="feature">
               <h3>Swappable providers</h3>
               <p>
-                One API, three backends: <code>mock</code> (free, finishes in ~15 s),
-                <code>kling</code> (prepaid cloud packages) and <code>comfyui</code> (LTX on your
-                own NVIDIA GPU).
+                One API, several backends: <code>mock</code> (free, ~15 s), <code>kling</code>
+                (prepaid cloud), <code>comfyui</code> (LTX), <code>comfyui-wan*</code> (Wan 2.1/2.2 on a
+                modest GPU) and <code>generic-*</code> (any REST provider — fal, Replicate — configured
+                by environment, no code per provider).
               </p>
             </li>
             <li class="feature">
@@ -161,6 +163,13 @@
                 Express API with a job queue, SQLite persistence via
                 <code>node:sqlite</code>, background worker, video storage and an OpenAPI contract
                 (<code>backend/openapi.yaml</code>).
+              </p>
+            </li>
+            <li class="feature">
+              <h3>Live events and admin</h3>
+              <p>
+                Job state streams over SSE (<code>/jobs/:id/events</code>), and a zero-build admin
+                panel exposes queue depth, pause/resume/run-now and per-provider p50/p95 stats.
               </p>
             </li>
             <li class="feature">
@@ -180,9 +189,9 @@
             <li class="feature">
               <h3>Documented and tested</h3>
               <p>
-                Architecture, data model, API reference and provider guides under
-                <code>docs/</code>; <code>npm test</code> covers model, security, migration,
-                OpenAPI contract, metrics and clean shutdown.
+                Architecture, ADRs, runbooks, data model, API reference and provider guides under
+                <code>docs/</code>; tests cover model, security, migrations, OpenAPI contract, SSE,
+                worker/admin and property checks, with coverage gates in CI.
               </p>
             </li>
           </ul>
@@ -214,7 +223,17 @@
                 <tr>
                   <td><code>comfyui</code> (LTX)</td>
                   <td>Electricity / GPU</td>
-                  <td>Powerful NVIDIA GPU (officially 32 GB+ VRAM); depends on your workflow.</td>
+                  <td>NVIDIA GPU (official LTX asks for 32 GB+; lower-VRAM variants work); depends on your workflow.</td>
+                </tr>
+                <tr>
+                  <td><code>comfyui-wan*</code> (Wan 2.1/2.2)</td>
+                  <td>Electricity / GPU</td>
+                  <td>Modest NVIDIA GPU (8–12 GB; validated on an RTX 3060 12 GB).</td>
+                </tr>
+                <tr>
+                  <td><code>generic-*</code> (fal, Replicate…)</td>
+                  <td>Provider pricing</td>
+                  <td>Any REST text-to-video API; URL, auth and field mapping in environment variables.</td>
                 </tr>
               </tbody>
             </table>
@@ -251,10 +270,11 @@ npm run dev            # requires Node &gt;= 22.13</code></pre>
             <p>Working prototype, honestly scoped.</p>
           </div>
           <p class="note">
-            Tested: full API with mock, ComfyUI provider against a simulated server, user
-            isolation, signed links and seed repeat/variations. Not yet tested against real
-            services: live Kling, the real Anthropic enhancer, a real ComfyUI server,
-            Docker/Caddy and the Android build. See
+            Tested: full API with mock, real ComfyUI workflows (LTX 2.3 and Wan 2.2 on an RTX 3060
+            12 GB), user isolation, signed links, SSE, worker/admin control, the generic provider
+            mapping and FCM push; running locally behind ngrok + Caddy. Not yet validated against
+            real services: live Kling, the Anthropic enhancer with a real key and Docker Compose in
+            production. See
             <a href="https://github.com/thepaneb/paneb-videogen/blob/main/docs/roadmap.md" rel="noopener">docs/roadmap.md</a>.
           </p>
         </div>
@@ -288,8 +308,8 @@ npm run dev            # requires Node &gt;= 22.13</code></pre>
             </li>
           </ul>
           <p class="note">
-            Prototype: the license is still to be defined before publishing — see the
-            repository README.
+            MIT licensed — see
+            <a href="https://github.com/thepaneb/paneb-videogen/blob/main/LICENSE" rel="noopener">LICENSE</a>.
           </p>
         </div>
       </section>

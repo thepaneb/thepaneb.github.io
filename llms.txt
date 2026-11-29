@@ -12,7 +12,7 @@
 - isis_report — async microservice for PDF reports (Robyn): https://thepaneb.github.io/isis-report/
 - Samsung Remote — desktop & Android remote for Samsung (Tizen) TVs: https://thepaneb.github.io/samsung-remote/
 - My Tuya Home — local-first dashboard for Tuya/SmartLife plugs: https://thepaneb.github.io/my-tuya-home/
-- paneb-videogen — Android app + API for short AI videos: https://thepaneb.github.io/paneb-videogen/
+- paneb-videogen - Android app + API for short AI videos (mock, Kling, ComfyUI/Wan, generic REST; SSE, admin): https://thepaneb.github.io/paneb-videogen/
 - base_flask — Flask Dev Container template: https://thepaneb.github.io/base-flask/
 - base_robyn — Robyn Dev Container template: https://thepaneb.github.io/base-robyn/
 

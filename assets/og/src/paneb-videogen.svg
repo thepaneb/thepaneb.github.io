@@ -21,7 +21,7 @@
 
   <text x="84" y="96" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="20" letter-spacing="4" fill="#c4b5fd">ANDROID APP + NODE API</text>
   <text x="84" y="238" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="76" font-weight="700" letter-spacing="-3" fill="#e6edf3">paneb-videogen</text>
-  <text x="84" y="334" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="30" fill="#9aa6b2">Short videos from prompts and images, with swappable</text><text x="84" y="378" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="30" fill="#9aa6b2">providers: mock, Kling cloud, ComfyUI + LTX local</text>
+  <text x="84" y="334" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="30" fill="#9aa6b2">Short videos from prompts and images, with swappable</text><text x="84" y="378" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="30" fill="#9aa6b2">providers: mock, Kling, ComfyUI (LTX/Wan), any REST</text>
 
     <g>
       <rect x="84" y="430" width="112" height="44" rx="22" fill="#111820" stroke="#c4b5fd" stroke-opacity="0.45"/>
