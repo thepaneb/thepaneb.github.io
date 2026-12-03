@@ -7,7 +7,7 @@
     <title>Gil Cleber Barboza — Developer tools for Oracle &amp; PL/SQL</title>
     <meta
       name="description"
-      content="Public projects by Gil Cleber Barboza: the utPLSQL Test Runner for VS Code, isis-report-lib (Python and Rust), isis_report, Samsung Remote, My Tuya Home, paneb-videogen, and base templates."
+      content="Developer tools by Gil Cleber Barboza: the utPLSQL Test Runner for VS Code and the isis-report-lib report engine in Python and Rust, plus apps and templates."
     />
     <link rel="canonical" href="https://thepaneb.github.io/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -24,7 +24,7 @@
     <meta property="og:title" content="Gil Cleber Barboza — Developer tools for Oracle &amp; PL/SQL" />
     <meta
       property="og:description"
-      content="The utPLSQL Test Runner for VS Code, isis-report-lib (Python and Rust), isis_report, Samsung Remote, My Tuya Home, paneb-videogen, and Flask/Robyn templates."
+      content="      content="The utPLSQL Test Runner for VS Code, the isis-report-lib report engine (Python and Rust), isis_report, Samsung Remote, My Tuya Home, paneb-videogen, and Flask/Robyn templates.""
     />
     <meta property="og:url" content="https://thepaneb.github.io/" />
     <meta property="og:image" content="https://thepaneb.github.io/assets/og/home.png" />
@@ -37,7 +37,7 @@
     <meta name="twitter:title" content="Gil Cleber Barboza — Developer tools for Oracle &amp; PL/SQL" />
     <meta
       name="twitter:description"
-      content="The utPLSQL Test Runner for VS Code, isis-report-lib (Python and Rust), isis_report, Samsung Remote, My Tuya Home, paneb-videogen, and Flask/Robyn templates."
+      content="      content="The utPLSQL Test Runner for VS Code, the isis-report-lib report engine (Python and Rust), isis_report, Samsung Remote, My Tuya Home, paneb-videogen, and Flask/Robyn templates.""
     />
     <meta name="twitter:image" content="https://thepaneb.github.io/assets/og/home.png" />
     <meta name="twitter:image:alt" content="Gil Cleber Barboza — developer tools for Oracle and PL/SQL" />
@@ -52,7 +52,7 @@
           "@type": "Person",
           "name": "Gil Cleber Barboza",
           "jobTitle": "Software architect",
-          "description": "Software architect building developer tools for Oracle and PL/SQL, and practical Python and Rust building blocks.",
+          "description": "Software architect building developer tools for Oracle and PL/SQL, and a report engine with Python and Rust implementations that share one payload contract.",
           "url": "https://thepaneb.github.io/",
           "image": "https://thepaneb.github.io/assets/avatar.jpg",
           "sameAs": [
@@ -64,6 +64,7 @@
             "Oracle Database",
             "PL/SQL",
             "utPLSQL",
+            "Report generation",
             "TypeScript",
             "Python",
             "Rust",
@@ -161,9 +162,9 @@
             <span class="eyebrow">Software architect · Sorocaba, Brazil</span>
             <h1>Developer tools for Oracle &amp; PL/SQL.</h1>
             <p class="lead">
-              I build tools for teams that run <strong>Oracle in production</strong> — and practical
-              Python and Rust building blocks. Creator of the
-              <strong>utPLSQL Test Runner</strong> for VS Code.
+              I build tools for teams that run <strong>Oracle in production</strong> — and a
+              <strong>report engine with one payload contract, implemented in Python and Rust</strong>.
+              Creator of the <strong>utPLSQL Test Runner</strong> for VS Code.
             </p>
             <ul class="chips" aria-label="Focus areas">
               <li class="chip">Oracle Database</li>
@@ -186,9 +187,10 @@
             <p><span class="key">$</span> whoami</p>
             <p>gil cleber barboza</p>
             <p><span class="key">$</span> focus</p>
-            <p>oracle · pl/sql · developer tools</p>
+            <p>oracle · pl/sql · report engines</p>
             <p><span class="key">$</span> currently</p>
-            <p>utPLSQL Test Runner for VS Code</p>
+            <p>utPLSQL Test Runner</p>
+            <p>isis-report-lib (py + rs)</p>
           </aside>
         </div>
       </section>
@@ -197,7 +199,7 @@
         <div class="wrap">
           <div class="section-head">
             <h2>Featured projects</h2>
-            <p>Oracle tooling in the editor, Python reporting from the terminal.</p>
+            <p>Oracle tooling in the editor. One report engine, two runtimes.</p>
           </div>
 
           <div class="featured-pair">
@@ -239,12 +241,12 @@
 
             <article class="featured isis-lib">
               <div>
-                <p class="kicker">Python library · PyPI · Documentation</p>
+                <p class="kicker">Python &amp; Rust library · PyPI · crates.io</p>
                 <h3>isis-report-lib</h3>
                 <p>
-                  Tabular PDF reports from Python — hierarchical layouts, Jinja2 rendering and
-                  Playwright PDF. Documented with standards, ASVS 4.0.3 mapping, a pt-BR quickstart
-                  and a Rust port with the same payload contract.
+                  Tabular reports from one payload — hierarchical layouts, Jinja2 and Playwright PDF.
+                  Python is the reference; the Rust port is checked against it with golden fixtures.
+                  Docs include standards, ASVS 4.0.3 and a pt-BR quickstart.
                 </p>
                 <ul class="chips" aria-label="isis-report-lib highlights">
                   <li class="chip">ASVS 4.0.3</li>
@@ -352,14 +354,15 @@
         <div class="wrap prose">
           <h2 id="about">About</h2>
           <p>
-            I'm a software architect based in Sorocaba, Brazil. Most of my work sits between the
-            database and the editor: making PL/SQL <strong>testable, observable and debuggable</strong>
-            without leaving VS Code. The projects on this site are the ones I use, maintain and keep
-            public.
+            I'm a software architect based in Sorocaba, Brazil. I build tools where correctness is
+            visible: utPLSQL tests running in VS Code's Test Explorer, and a report engine that turns
+            one payload into HTML, PDF, XLSX, CSV or text. Python is the reference implementation;
+            the Rust port has to agree with it, fixture by fixture.
           </p>
           <p>
-            What I care about: tests that run where the code runs, tooling that fails loudly and
-            explains itself, and documentation that stays true to the code.
+            What I care about: tests that run where the code runs, two implementations that agree,
+            tooling that fails loudly and explains itself, and documentation that stays true to the
+            code.
           </p>
         </div>
       </section>
