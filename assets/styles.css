@@ -69,6 +69,11 @@
   --accent-ink: #ffffff;
   --accent-soft: #f0e9fd;
 }
+.theme-rust-report {
+  --accent: #b23a2a;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdecea;
+}
 
 @media (prefers-color-scheme: dark) {
   .theme-utplsql {
@@ -110,6 +115,11 @@
     --accent: #c4b5fd;
     --accent-ink: #0b0f14;
     --accent-soft: #241a3d;
+  }
+  .theme-rust-report {
+    --accent: #ff9a76;
+    --accent-ink: #0b0f14;
+    --accent-soft: #2b1512;
   }
 }
 
@@ -480,6 +490,17 @@ h3 {
   --accent: #0f766e;
   --accent-ink: #ffffff;
   --accent-soft: #e6f4f1;
+}
+
+.featured-visual .icon-pair {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.featured-visual .icon-pair img {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
 }
 
 @media (prefers-color-scheme: dark) {

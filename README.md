@@ -21,6 +21,7 @@ sitemap.xml             sitemap index
 sitemap-hub.xml         hub + project landing URLs
 .nojekyll               serve files as-is (no Jekyll)
 isis-report/            landing
+rust-isis-report-lib/   landing (Rust port)
 paneb-videogen/         landing
 base-flask/             landing
 base-robyn/             landing
