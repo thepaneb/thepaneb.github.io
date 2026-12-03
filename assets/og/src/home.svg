@@ -21,7 +21,7 @@
 
   <text x="84" y="96" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="20" letter-spacing="4" fill="#6cb6ff">PORTFOLIO</text>
   <text x="84" y="238" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="76" font-weight="700" letter-spacing="-3" fill="#e6edf3">Gil Cleber Barboza</text>
-  <text x="84" y="334" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="30" fill="#9aa6b2">Developer tools for Oracle &amp; PL/SQL</text>
+  <text x="84" y="334" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="30" fill="#9aa6b2">Developer tools for Oracle &amp; PL/SQL · report engines</text>
   
     <g>
       <rect x="84" y="430" width="126" height="44" rx="22" fill="#111820" stroke="#6cb6ff" stroke-opacity="0.45"/>
