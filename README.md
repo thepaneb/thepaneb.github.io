@@ -1,5 +1,9 @@
 # thepaneb.github.io
 
+> **Editorial ownership:** strategy, copy, brand and publication policy live in
+> [`paneb-editorial`](https://github.com/thepaneb/paneb-editorial). This
+> repository is the deployment target for the landing pages.
+
 Portfolio hub for projects by **Gil Cleber Barboza**, published at
 <https://thepaneb.github.io/> by GitHub Pages (legacy build from the `main`
 branch, repository root).
