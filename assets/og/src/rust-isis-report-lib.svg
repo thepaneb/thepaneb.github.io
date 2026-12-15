@@ -46,6 +46,6 @@
   </g>
 
   <line x1="84" y1="548" x2="1116" y2="548" stroke="#26303a" stroke-width="1"/>
-  <text x="84" y="590" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="21" fill="#dbe6f0">thepaneb.github.io/rust-isis-report-lib/</text>
+  <text x="84" y="590" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="21" fill="#dbe6f0">thepaneb.github.io/projects/rust-isis-report-lib/</text>
   <text x="1116" y="590" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#9aa6b2">Gil Cleber Barboza</text>
 </svg>
